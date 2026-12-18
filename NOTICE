@@ -1,0 +1,17 @@
+NotificationCenter
+Copyright Autodesk, Inc.
+
+This product includes software derived from Autodesk HIG
+(https://github.com/Autodesk/hig), which is licensed under the Apache License,
+Version 2.0. A copy of the license is in licenses/HIG-LICENSE.md.
+
+The derived parts are:
+
+  - src/NotificationsPanel/       A plain React reimplementation of the
+                                  NotificationsPanel component that was built
+                                  from the DynamoDS/hig fork
+                                  (@dynamods/notifications-panel), including its
+                                  styles and the relative time text of
+                                  @hig/timestamp.
+  - src/fonts.css                 The ArtifaktElement font declarations from
+                                  @hig/fonts.

@@ -1,0 +1,248 @@
+/*
+ * Styles for the notifications panel.
+ *
+ * The values (colors, spacing, type sizes) reproduce the light, medium-density
+ * theme of Autodesk HIG (Apache-2.0, Copyright Autodesk, Inc.) that the panel
+ * used before, so the popup looks the same. See NOTICE.
+ */
+
+.nc-panel {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.2);
+  color: #3c3c3c;
+  font-family: ArtifaktElement, sans-serif;
+}
+
+.nc-panel__inner {
+  position: relative;
+}
+
+.nc-panel__heading {
+  border-bottom: 1px solid rgba(60, 60, 60, 0.25);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  padding: 12px 24px;
+}
+
+.nc-panel__list-wrapper {
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.nc-panel__footer {
+  background-color: #fff;
+  height: 40px;
+  padding: 8px;
+}
+
+/* Notification */
+
+.nc-notification {
+  overflow: hidden;
+  position: relative;
+  transition: height 300ms ease, opacity 300ms ease;
+}
+
+.nc-notification:hover {
+  background-color: rgba(128, 128, 128, 0.25);
+}
+
+.nc-notification--collapsing {
+  height: 0;
+  opacity: 0;
+}
+
+.nc-notification--hidden {
+  display: none;
+}
+
+.nc-notification__content {
+  border-bottom: 1px solid rgba(60, 60, 60, 0.25);
+  border-left: 3px solid rgba(128, 128, 128, 0.4);
+  display: flex;
+}
+
+.nc-notification--unread .nc-notification__content {
+  border-left-color: #0696d7;
+}
+
+.nc-notification__image {
+  margin: 12px 0 12px 12px;
+}
+
+.nc-notification__text {
+  margin: 12px;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+.nc-notification__body {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.nc-notification__body b,
+.nc-notification__body p,
+.nc-notification__body a {
+  font-size: 12px;
+  line-height: 1.42857;
+}
+
+.nc-notification__body b {
+  font-weight: 700;
+}
+
+.nc-notification__body p {
+  font-weight: 200;
+  margin: 0 0 12px;
+}
+
+.nc-notification__body a {
+  color: #006eaf;
+  cursor: pointer;
+  font-weight: 200;
+  text-decoration: none;
+}
+
+.nc-notification__body a:hover {
+  text-decoration: underline;
+}
+
+.nc-notification__timestamp {
+  color: rgba(60, 60, 60, 0.7);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* The dismiss button appears while the notification is hovered or focused. */
+.nc-notification__dismiss {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.nc-notification:hover .nc-notification__dismiss,
+.nc-notification:focus-within .nc-notification__dismiss {
+  display: block;
+}
+
+/* Empty state */
+
+.nc-empty-state {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.nc-empty-state > svg {
+  margin: 15px 0;
+}
+
+.nc-empty-state__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  text-align: center;
+}
+
+.nc-empty-state__message {
+  font-size: 12px;
+  line-height: 1.42857;
+  margin: 10px 0 30px;
+  text-align: center;
+  width: 80%;
+}
+
+/* Buttons */
+
+.nc-button {
+  background: none;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 2px;
+  box-sizing: border-box;
+  color: #3c3c3c;
+  cursor: pointer;
+  display: inline-block;
+  font-family: ArtifaktElement, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  margin: 0;
+  overflow: hidden;
+  padding: 8px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nc-button:hover {
+  border-color: rgba(128, 128, 128, 0.5);
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.15);
+}
+
+.nc-button:focus {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: #0696d7;
+  box-shadow: 0 0 0 2px rgba(6, 150, 215, 0.35);
+  outline: none;
+}
+
+.nc-button:active {
+  border-color: rgba(128, 128, 128, 0.85);
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.25);
+}
+
+.nc-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.nc-icon-button {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-block;
+  height: 36px;
+  margin: 0;
+  outline: 0;
+  padding: 0;
+  position: relative;
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 36px;
+}
+
+.nc-icon-button:focus {
+  box-shadow: 0 0 0 2px rgba(6, 150, 215, 0.35);
+}
+
+.nc-icon-button svg {
+  left: 0;
+  margin: 0 auto;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nc-icon-button svg path {
+  fill: rgb(128, 128, 128);
+  transition: fill 0.3s;
+}
+
+.nc-icon-button:hover svg path {
+  fill: #3c3c3c;
+}
