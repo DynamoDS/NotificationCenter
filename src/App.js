@@ -1,10 +1,9 @@
-import '@hig/fonts/build/ArtifaktElement.css';
+import './fonts.css';
 import './App.css';
 import React, { useEffect, useState } from 'react';
 import { useReRender } from './hooks';
-import NotificationsPanel from '@dynamods/notifications-panel';
+import NotificationsPanel from './NotificationsPanel';
 import { EmptyStateArchiver } from './icons';
-import Timestamp from '@hig/timestamp';
 import axios from 'axios';
 
 function App() {
@@ -64,12 +63,9 @@ function App() {
     for (let i = 0; i < notifications.length; i++) {
       var notificationItem = {
         id: notifications[i].id,
-        featured: true,
         unread: !notifications[i].isRead,
         image: <img width={40} src={notifications[i].thumbnail}></img>,
-        message: notifications[i].title,
-        href: notifications[i].linkTitle,
-        timestamp: <Timestamp timestamp={notifications[i].created} />,
+        timestamp: notifications[i].created,
         content: <div>
           <b>{notifications[i].title}</b>
           <p>{notifications[i].longDescription}</p>
@@ -136,10 +132,8 @@ function App() {
 
   return APIData.loaded ?
     <NotificationsPanel
-      class="NotificationsFlyout"
       heading={APIData.title}
       markAllAsReadTitle={APIData.bottomButtonText}
-      indicatorTitle="View application alerts"
       markAsRead={markAsRead}
       notifications={APIData.notifications}
       emptyImage={<EmptyStateArchiver />}
