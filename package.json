@@ -26,7 +26,7 @@
     "build:staging": "webpack --config webpack.config.js --mode=development --env staging",
     "build": "webpack --config webpack.config.js --mode=development --env prod",
     "bundle": "webpack --config webpack.config.js --mode=production",
-    "copy": "cp package.json dist/ && cp README.md dist/ && cp -r license_output dist/",
+    "copy": "cp package.json dist/ && cp README.md dist/ && cp -r license_output dist/ && cp NOTICE dist/ && cp -r licenses dist/",
     "production": "npm run bundle && npm run copy",
     "version:patch": "npm version patch --no-git-tag-version",
     "postversion": "git add -A; git commit --message 'Update version'; echo '\n!! Please run npm generate_license\n'",
