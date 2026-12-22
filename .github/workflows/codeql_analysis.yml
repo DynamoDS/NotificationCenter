@@ -11,13 +11,19 @@ on:
   schedule:
     - cron: '0 3 * * 1'
 
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: windows-latest
+    # Dependabot PRs get a read-only GITHUB_TOKEN, so the SARIF upload would fail.
+    # They are still scanned on push to master and on the weekly schedule.
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
     permissions:
       security-events: write
       packages: read
+      contents: read
 
     strategy:
       fail-fast: false
@@ -25,7 +31,7 @@ jobs:
         include:
         - language: actions
           build-mode: none
-        - language: csharp
+        - language: javascript-typescript
           build-mode: none
         # CodeQL supports the following values keywords for 'language': 'actions', 'c-cpp', 'csharp', 'go', 'java-kotlin', 'javascript-typescript', 'python', 'ruby', 'swift'
         # Use `c-cpp` to analyze code written in C, C++ or both
