@@ -1,12 +1,9 @@
 import React from 'react';
-import { configure, shallow } from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
+import { renderToStaticMarkup } from 'react-dom/server';
 import App from '../../src/App';
 
-configure({ adapter: new Adapter() });
-
 describe('App', () => {
-  it('renders app successfully', () => {
-    shallow(<App />);
+  it('renders nothing until notifications are loaded', () => {
+    expect(renderToStaticMarkup(<App />)).toBe('');
   });
 });
