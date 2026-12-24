@@ -48,8 +48,6 @@
     "compression-webpack-plugin": "^12.0.0",
     "css-loader": "^6.7.1",
     "dotenv-webpack": "^8.0.0",
-    "enzyme": "^3.11.0",
-    "enzyme-adapter-react-16": "^1.15.6",
     "eslint": "^8.21.0",
     "eslint-plugin-react": "^7.30.1",
     "file-loader": "^6.2.0",
@@ -70,7 +68,10 @@
     "webpack-merge": "^5.8.0"
   },
   "overrides": {
-    "cheerio": "1.0.0-rc.12"
+    "renderkid": {
+      "css-select": "^7.0.0",
+      "htmlparser2": "^12.0.0"
+    }
   },
   "bugs": {
     "url": "https://github.com/DynamoDS/NotificationCenter/issues"
